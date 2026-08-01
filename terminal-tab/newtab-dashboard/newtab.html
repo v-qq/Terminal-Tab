@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Terminal Tab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/newtab.css" />
+</head>
+<body>
+  <div id="boot" aria-hidden="true">
+    <p class="boot-line">$ initializing dashboard</p>
+    <p class="boot-line">$ loading modules: clock, links, weather, github</p>
+    <p class="boot-line">$ ready</p>
+  </div>
+
+  <main id="dashboard">
+    <section class="clock-block">
+      <div id="clock" class="clock">--:--</div>
+      <div id="date" class="date"></div>
+    </section>
+
+    <section class="greeting-block">
+      <p class="greeting">
+        <span class="prompt">$</span>
+        <span id="greeting-text"></span><span class="caret">_</span>
+      </p>
+    </section>
+
+    <form id="search-form" class="search-block">
+      <span class="prompt">$</span>
+      <input
+        id="search-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="search or paste a url"
+        aria-label="Search the web or open a URL"
+      />
+    </form>
+
+    <nav id="links" class="links-block" aria-label="Quick links"></nav>
+
+    <div id="weather" class="corner corner--weather" aria-live="off"></div>
+    <div id="github" class="corner corner--github" aria-live="off"></div>
+    <a id="settings-link" class="corner corner--settings" href="options.html" title="Settings">edit_</a>
+  </main>
+
+  <script type="module" src="js/newtab.js"></script>
+</body>
+</html>

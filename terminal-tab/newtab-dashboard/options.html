@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Terminal Tab — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/newtab.css" />
+  <link rel="stylesheet" href="css/options.css" />
+</head>
+<body class="options-body">
+  <main class="options">
+    <a class="back" href="newtab.html">&larr; back to dashboard</a>
+    <h1>settings</h1>
+
+    <form id="settings-form">
+      <section class="field-group">
+        <label for="name">your name</label>
+        <input id="name" type="text" placeholder="optional — used in the greeting" />
+      </section>
+
+      <section class="field-group">
+        <label for="search-engine">search engine</label>
+        <select id="search-engine">
+          <option value="https://www.google.com/search?q=%s">google</option>
+          <option value="https://duckduckgo.com/?q=%s">duckduckgo</option>
+          <option value="https://www.bing.com/search?q=%s">bing</option>
+          <option value="https://kagi.com/search?q=%s">kagi</option>
+        </select>
+      </section>
+
+      <section class="field-group">
+        <label>quick links</label>
+        <div id="links-list" class="links-list"></div>
+        <button type="button" id="add-link" class="ghost-button">+ add link</button>
+      </section>
+
+      <section class="field-group toggle-group">
+        <label class="toggle">
+          <input type="checkbox" id="weather-enabled" />
+          <span>show weather</span>
+        </label>
+        <div class="sub-fields">
+          <input id="weather-location" type="text" placeholder="city, e.g. dammam" />
+          <select id="weather-unit">
+            <option value="celsius">°c</option>
+            <option value="fahrenheit">°f</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="field-group toggle-group">
+        <label class="toggle">
+          <input type="checkbox" id="github-enabled" />
+          <span>show github streak</span>
+        </label>
+        <div class="sub-fields">
+          <input id="github-username" type="text" placeholder="github username" />
+        </div>
+      </section>
+
+      <section class="field-group toggle-group">
+        <label class="toggle">
+          <input type="checkbox" id="cursor-dot" />
+          <span>custom cursor dot</span>
+        </label>
+      </section>
+
+      <p id="save-status" class="save-status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script type="module" src="js/options.js"></script>
+</body>
+</html>
